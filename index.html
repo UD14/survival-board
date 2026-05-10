@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANTIGRAVITY // SURVIVAL BOARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-main">ANTIGRAVITY</span>
+          <span class="logo-sub">SURVIVAL BOARD PRO</span>
+        </div>
+        <div class="header-actions">
+          <span class="system-time" id="system-time">2026.05.10 20:37</span>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Presentation Type: Overview Section -->
+        <section class="overview-section">
+          <div class="section-header">
+            <h1 class="main-title">SYSTEM STATUS <span class="badge">MISSION CRITICAL</span></h1>
+            <p class="description">デジタル庁ダッシュボード・ガイドライン準拠。生存境界線（Threshold）以下のプロダクトは自動消去対象となります。</p>
+          </div>
+          
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">TOTAL PRODUCTS</span>
+              <span class="kpi-value">12</span>
+            </div>
+            <div class="kpi-card danger">
+              <span class="kpi-label">EXECUTION TARGET</span>
+              <span class="kpi-value">3</span>
+            </div>
+            <div class="kpi-card warning">
+              <span class="kpi-label">DAYS REMAINING</span>
+              <span class="kpi-value">21</span>
+            </div>
+            <div class="kpi-card safe">
+              <span class="kpi-label">SAFE ZONE</span>
+              <span class="kpi-value">9</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exploration Type: Detailed List -->
+        <section class="detail-section">
+          <div class="section-header">
+            <h2 class="sub-title">PRODUCT ANALYTICS RANKING</h2>
+          </div>
+          <div class="board-grid" id="board-grid">
+            <!-- App cards will be injected here -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <span>&copy; 2026 ANTIGRAVITY PROJECT</span>
+          <span class="blink">SYSTEM ACTIVE</span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
