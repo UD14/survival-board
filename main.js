@@ -1,34 +1,51 @@
 import './style.css'
 
-const apps = [
-  { name: 'janken-poker', pv: 1240, uv: 850, sessions: 920 },
-  { name: 'superchat-demo', pv: 890, uv: 620, sessions: 650 },
-  { name: 'crypto-100knock', pv: 2100, uv: 1200, sessions: 1500 },
-  { name: 'digital-skylight', pv: 450, uv: 310, sessions: 330 },
-  { name: 'mens-makeup-sim', pv: 1800, uv: 950, sessions: 1100 },
-  { name: 'warikan', pv: 320, uv: 210, sessions: 220 },
-  { name: 'habit-asset', pv: 750, uv: 480, sessions: 510 },
-  { name: 'philosophy-swipe', pv: 120, uv: 80, sessions: 85 },
-  { name: 'april-oracle-web', pv: 3500, uv: 2100, sessions: 2800 },
-  { name: 'first-impression-star', pv: 640, uv: 420, sessions: 450 },
-  { name: 'kake-kiero', pv: 150, uv: 110, sessions: 115 },
-  { name: 'vision3-web', pv: 95, uv: 65, sessions: 70 },
-];
+import './style.css'
 
-// Sort by PV
-const sortedApps = [...apps].sort((a, b) => b.pv - a.pv);
+const appData = {
+  all_time: [
+    { name: 'janken-poker', pv: 1240, uv: 850 },
+    { name: 'superchat-demo', pv: 890, uv: 620 },
+    { name: 'crypto-100knock', pv: 2100, uv: 1200 },
+    { name: 'digital-skylight', pv: 450, uv: 310 },
+    { name: 'mens-makeup-sim', pv: 1800, uv: 950 },
+    { name: 'warikan', pv: 320, uv: 210 },
+    { name: 'habit-asset', pv: 750, uv: 480 },
+    { name: 'philosophy-swipe', pv: 120, uv: 80 },
+    { name: 'april-oracle-web', pv: 3500, uv: 2100 },
+    { name: 'first-impression-star', pv: 640, uv: 420 },
+    { name: 'kake-kiero', pv: 150, uv: 110 },
+    { name: 'vision3-web', pv: 95, uv: 65 },
+  ],
+  // Vercel Analytics: Edge Requests mapped to PV for April 2026
+  april_2026: [
+    { name: 'april-oracle-web', pv: 298, uv: 180 },
+    { name: 'warikan', pv: 165, uv: 100 },
+    { name: 'crypto-100knock', pv: 151, uv: 90 },
+    { name: 'superchat-demo', pv: 116, uv: 70 },
+    { name: 'mens-makeup-sim', pv: 112, uv: 65 },
+    { name: 'first-impression-star', pv: 101, uv: 60 },
+    { name: 'habit-asset', pv: 89, uv: 55 },
+    { name: 'digital-skylight', pv: 76, uv: 45 },
+    { name: 'philosophy-swipe', pv: 72, uv: 40 },
+    { name: 'kake-kiero', pv: 59, uv: 35 },
+    { name: 'vision3-web', pv: 53, uv: 30 },
+    { name: 'janken-poker', pv: 49, uv: 25 },
+  ]
+};
+
 const boardGrid = document.getElementById('board-grid');
+const periodSelect = document.getElementById('period-select');
 
-function renderBoard() {
+function renderBoard(period) {
   boardGrid.innerHTML = '';
+  
+  const currentApps = appData[period] || appData.april_2026;
+  const sortedApps = [...currentApps].sort((a, b) => b.pv - a.pv);
   
   const KILL_COUNT = 3;
   const totalApps = sortedApps.length;
-  const safeCount = totalApps - KILL_COUNT;
 
-  // Update KPI values (static for now but could be dynamic)
-  // These correspond to the KPI cards in index.html
-  
   sortedApps.forEach((app, index) => {
     const isDanger = index >= totalApps - KILL_COUNT;
     const rank = index + 1;
@@ -37,6 +54,10 @@ function renderBoard() {
 
     const card = document.createElement('div');
     card.className = `app-card ${isDanger ? 'danger' : 'safe'}`;
+    
+    // Label change depending on period
+    const statLabel = period === 'april_2026' ? 'EDGE REQUESTS' : 'PAGE VIEWS';
+    const subStatLabel = period === 'april_2026' ? 'EST. UNIQUES' : 'UNIQUE USERS';
     
     card.innerHTML = `
       <div class="card-top">
@@ -49,11 +70,11 @@ function renderBoard() {
       
       <div class="stats-container">
         <div class="stat-row">
-          <span class="stat-label">PAGE VIEWS</span>
+          <span class="stat-label">${statLabel}</span>
           <span class="stat-value">${app.pv.toLocaleString()}</span>
         </div>
         <div class="stat-row">
-          <span class="stat-label">UNIQUE USERS</span>
+          <span class="stat-label">${subStatLabel}</span>
           <span class="stat-value">${app.uv.toLocaleString()}</span>
         </div>
         
@@ -86,7 +107,15 @@ function updateTime() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderBoard();
+  // Initial render with april_2026
+  renderBoard(periodSelect.value);
+  
+  // Event listener for period change
+  periodSelect.addEventListener('change', (e) => {
+    renderBoard(e.target.value);
+  });
+  
   updateTime();
   setInterval(updateTime, 1000);
 });
+

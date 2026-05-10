@@ -51,8 +51,15 @@
 
         <!-- Exploration Type: Detailed List -->
         <section class="detail-section">
-          <div class="section-header">
+          <div class="section-header detail-header">
             <h2 class="sub-title">PRODUCT ANALYTICS RANKING</h2>
+            <div class="filter-controls">
+              <label for="period-select" class="filter-label">PERIOD:</label>
+              <select id="period-select" class="da-select">
+                <option value="april_2026">April 2026 (Recent)</option>
+                <option value="all_time">All Time (Cumulative)</option>
+              </select>
+            </div>
           </div>
           <div class="board-grid" id="board-grid">
             <!-- App cards will be injected here -->
